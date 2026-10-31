@@ -17,6 +17,8 @@ from .simulator import run_reference_simulation
 from .upstreams import UPSTREAM_CONTRACTS, UpstreamStatus, evaluate_upstreams
 
 
+import utils.transport
+import utils.session
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="cricket")
     sub = parser.add_subparsers(dest="command", required=True)
