@@ -13,7 +13,7 @@ class WorkspaceStartupSafetyTests(unittest.TestCase):
     def test_workspace_does_not_start_tasks(self):
         settings = json.loads((ROOT / ".vscode" / "settings.json").read_text(encoding="utf-8"))
         tasks = json.loads((ROOT / ".vscode" / "tasks.json").read_text(encoding="utf-8"))
-        self.assertEqual(settings.get("task.allowAutomaticTasks"), "off")
+        self.assertNotIn("task.allowAutomaticTasks", settings)
         self.assertNotIn("tasks", settings)
         self.assertEqual(tasks.get("tasks"), [])
 
